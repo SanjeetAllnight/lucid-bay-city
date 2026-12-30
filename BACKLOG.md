@@ -2,6 +2,11 @@
 
 ## Bay City in Unreal Engine 5
 
+Windows handoff for 1.0.1
+
+- [x] Add Windows storage, a game icon, DirectX 12 and 11 targets, build automation and a private [build kit](WINDOWS.md).
+- [ ] Compile on a Windows PC, check both launch modes, save and resume, then share only the verified player ZIP.
+
 **Linux 1.0** is the final playable release for this development cycle. [Play or share it](README.md#play-bay-city-10-for-linux). The original Godot game is preserved separately. Unchecked items below are ideas or longer reviews for a future return.
 
 - [x] Build a live title screen, pause and automatic focus-loss pause, mouse and keyboard navigation, settings, controls pages, activity guide and credit screen.

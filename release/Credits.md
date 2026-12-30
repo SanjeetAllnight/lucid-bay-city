@@ -1,6 +1,6 @@
 # LUCID — Bay City
 
-Version 1.0.0 for Linux. Original city design, street life, characters, vehicles, procedural sound, gameplay and illustrations by the LUCID contributors. The activity guide uses photographs taken inside the game.
+Version 1.0.1 for Linux. Original city design, street life, characters, vehicles, procedural sound, gameplay and illustrations by the LUCID contributors. The activity guide uses photographs taken inside the game.
 
 The [project license](LUCID-LICENSE.txt) covers original LUCID code. The compiled game includes separately licensed components. See [player terms](../TERMS.txt).
 

@@ -74,7 +74,13 @@ case CityBook::Parcels:
     }
     else
     {
-        Intro=TEXT("Deliver one parcel for a local shop. Choose an open shop and press Space to visit. Press E to talk, then Enter to collect. The gold arrow leads to the other door.");
+        const double Now=F.Title?Book[BookKey::Minute]/60.:W->Life->Clock.Hour;
+        const int PickUp=W->Shops.Book.Pickup(Now,W->Shops.Ready);
+        if(PickUp>=0 && !Local::Doors[PickUp].Open(Now))
+            Intro=FString::Printf(TEXT("Pickups are closed. %s opens at %02d:00. In the shop list, press W to wait until opening, then Space to visit. Press E to talk and Enter to collect."),
+                Local::Stores[PickUp].Shop,Local::Doors[PickUp].Opens);
+        else
+            Intro=TEXT("Deliver a parcel for a shop. Press Space to visit an open counter, E to talk and Enter to collect. The gold arrow leads to the other door.");
         Action=TEXT("Find a shop");
     }
     Tracker=FString::Printf(TEXT("%d of %d requests delivered"),Local::Log::Total(W->Shops.Book.Done),Local::Count);

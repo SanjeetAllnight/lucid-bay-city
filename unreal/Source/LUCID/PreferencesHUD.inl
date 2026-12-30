@@ -113,7 +113,11 @@ else
     Heading(L,T,854,TEXT("Credits"));
     Seal(L+58,T+140,26,Mint);
     Text(TEXT("LUCID    /    Bay City"),L+112,T+114,31,Cream,false,true);
-    Text(TEXT("Linux    ·    1.0    ·    A game by LUCID contributors"),L+113,T+153,18,Muted);
+#if PLATFORM_WINDOWS
+    Text(TEXT("Windows    ·    1.0.1    ·    A game by LUCID contributors"),L+113,T+153,18,Muted);
+#else
+    Text(TEXT("Linux    ·    1.0.1    ·    A game by LUCID contributors"),L+113,T+153,18,Muted);
+#endif
     const auto Row=[&](float Y,const TCHAR* Label,const TCHAR* Words)
     {
         Text(Label,L+34,T+Y,18,Mint,false,true);

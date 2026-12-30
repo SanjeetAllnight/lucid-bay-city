@@ -150,6 +150,21 @@ if(Frame==522)
     StartActivity();
     Check(CityMap && Shops.Directory && Shops.Ready[Shops.Selected],TEXT("shop guide"));
     Check(MeetShop(Shops.Selected) && ShopNear()==Shops.Selected,TEXT("talk at shop entrance"));
+    ResetWalk();
+    Life->Clock.Hour=1.5;
+    OpenFront(PageType::Guide);
+    Front.Activity=CityBook::Parcels;
+}
+Tap(524,EKeys::Enter);
+if(Frame==527)
+    Check(Shops.Directory && Life->Clock.Hour<2. && CanWaitForShop(Shops.Selected),TEXT("closed shop leaves clock alone"));
+Tap(530,EKeys::W);
+if(Frame==533)
+    Check(Shops.Directory && ShopOpen(Shops.Selected) && Life->Clock.Hour>=5. && Life->Clock.Hour<5.1,TEXT("optional wait for next opening"));
+Tap(535,EKeys::SpaceBar);
+if(Frame==540)
+{
+    Check(!CityMap && ShopNear()==Shops.Selected,TEXT("travel after waiting"));
     SaveProgress(0.f,true);
     Check(!Front.Problem(),TEXT("checkpoints committed"));
     UE_LOG(LogTemp,Display,TEXT("LUCID FRONT %s %s"),OK?TEXT("PASS"):TEXT("FAIL"),*Photo.Directory);

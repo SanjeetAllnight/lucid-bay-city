@@ -5,6 +5,12 @@
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#if PLATFORM_WINDOWS
+#include "Windows/WindowsHWrapper.h"
+#include "Windows/AllowWindowsPlatformTypes.h"
+#include <ShlObj.h>
+#include "Windows/HideWindowsPlatformTypes.h"
+#endif
 
 namespace PlayerFiles
 {
@@ -34,11 +40,30 @@ FString Path(const TCHAR* Name)
             TEXT("CityReview")/FGuid::NewGuid().ToString());
         return Folder/Name;
     }
+#if PLATFORM_WINDOWS
+    const FString Root=FPlatformProcess::UserSettingsDir();
+    if(Root.IsEmpty()) return FString();
+    return Root/TEXT("LUCID/BayCity")/Name;
+#else
     return FString(FPlatformProcess::UserHomeDir())/TEXT(".local/share/LUCID")/Name;
+#endif
 }
 FString Pictures()
 {
     if(Review()) return Path(TEXT("Photos"));
+#if PLATFORM_WINDOWS
+    // Pictures may have moved to a different drive or to OneDrive.
+    PWSTR Folder=nullptr;
+    const auto Result=::SHGetKnownFolderPath(FOLDERID_Pictures,KF_FLAG_DONT_VERIFY,nullptr,&Folder);
+    FString Root;
+    if(SUCCEEDED(Result) && Folder) Root=Folder;
+    ::CoTaskMemFree(Folder);
+    if(!Root.IsEmpty())
+    {
+        FPaths::NormalizeDirectoryName(Root);
+        return Root/TEXT("LUCID");
+    }
+#endif
     return FString(FPlatformProcess::UserHomeDir())/TEXT("Pictures/LUCID");
 }
 
@@ -54,6 +79,9 @@ bool Write(const FString& File,const FString& Text)
         // and invalidates the engine's path cache, without deleting the
         // previous checkpoint before the replacement is ready.
         if(FPlatformFileManager::Get().GetPlatformFile().MoveFile(*File,*Temp)) return true;
+#elif PLATFORM_WINDOWS
+        // A failed rename must leave the previous checkpoint intact.
+        if(::MoveFileExW(*Temp,*File,MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)) return true;
 #else
         if(FS.Move(*File,*Temp,true)) return true;
 #endif

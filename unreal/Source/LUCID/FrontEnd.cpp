@@ -176,8 +176,8 @@ void ASurveyWalker::StartActivity()
             SetStatusHint(TEXT("Follow the gold arrow. Press E at the door to hand over the parcel."),6.f);
             break;
         }
-        for(int I=0;I<Local::Count;I++)
-            if(Shops.Ready[I] && !Shops.Book.Delivered(I) && ShopOpen(I)) {Shops.Selected=I;break;}
+        if(int Choice=Shops.Book.Pickup(Life->Clock.Hour,Shops.Ready);Choice>=0)
+            Shops.Selected=Choice;
         CityMap=Shops.Directory=true;
         break;
     case CityBook::Lines:

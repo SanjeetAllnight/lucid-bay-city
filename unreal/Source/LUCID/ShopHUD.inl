@@ -3,6 +3,8 @@ const auto& Logbook=Rounds.Book;
 const int Id=Rounds.Directory?Rounds.Selected:Rounds.Chat;
 const auto& Store=Local::Stores[Id];
 const bool Open=W->ShopOpen(Id);
+const bool CanWait=W->CanWaitForShop(Id);
+const FString WaitLabel=FString::Printf(TEXT("Wait until %02d:00    W"),Local::Doors[Id].Opens);
 auto Title=[](int K){
     return FString::Printf(TEXT("%d   %s"),Local::Doors[K].Number(),Local::Stores[K].Shop);
 };
@@ -45,8 +47,9 @@ if(Rounds.Chat>=0)
     }
     if(Take) Button(X+441,Y+B-64,236,Drop?(Open?TEXT("Hand over     Enter"):TEXT("Leave parcel     Enter")):TEXT("Accept     Enter"),EMenuPick::Accept,true);
     else Button(X+506,Y+B-64,171,TEXT("Close     Enter"),EMenuPick::Accept,true);
-    if(Take) Button(X+25,Y+B-64,159,TEXT("Later    Esc"),EMenuPick::Close);
-    if(Rounds.SaveFailed) Text(TEXT("Progress is in memory only"),X+196,Y+B-52,16,Gold);
+    if(CanWait) Button(X+25,Y+B-64,215,*WaitLabel,EMenuPick::WaitShop);
+    else if(Take) Button(X+25,Y+B-64,159,TEXT("Later    Esc"),EMenuPick::Close);
+    if(Rounds.SaveFailed) Text(TEXT("Progress in memory only"),X+(CanWait?255:196),Y+B-52,16,Gold);
     return;
 }
 const float L=Mid-512,T=Height*.5f-312;
@@ -118,10 +121,21 @@ else if(Rounds.Ready[Id] && Rounds.Ready[Target])
     Button(X+24,T+455,212,TEXT("Pin door     Enter"),EMenuPick::Accept);
     if(W->Driven<0) Button(X+246,T+455,212,TEXT("Visit     Space"),EMenuPick::VisitStop,true);
     else Text(TEXT("Exit car to visit"),X+276,T+467,17,Muted);
+    if(CanWait)
+    {
+        const bool Over=Hit(X+236,T+405,220,37,EMenuPick::WaitShop);
+        Round(X+236,T+405,220,37,7,Over?Chosen:Surface);
+        Text(WaitLabel,X+346,T+414,17,Gold,true,true);
+    }
     if(Rounds.Guide>=0)
     {
-        if(Hit(X+21,T+407,245,32,EMenuPick::Clear)) Round(X+21,T+407,245,32,7,Hover);
+        if(Hit(X+21,T+407,208,32,EMenuPick::Clear)) Round(X+21,T+407,208,32,7,Hover);
         Text(TEXT("Clear pin     Backspace"),X+25,T+414,16,Green);
+    }
+    else if(CanWait)
+    {
+        const int ClockMinutes=int(W->Life->Clock.Hour*60);
+        Text(FString::Printf(TEXT("City time     %02d:%02d"),ClockMinutes/60,ClockMinutes%60),X+25,T+414,17,Muted);
     }
 }
 else Text(TEXT("Doorway temporarily blocked"),X+24,T+466,18,Gold);

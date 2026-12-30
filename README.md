@@ -2,6 +2,10 @@
 
 [Living City development plan](DevelopmentPlan.md) · [Graphics and gameplay priorities](docs/future-scope/README.md) · [Phase 1 technical review](docs/phase1/README.md)
 
+## Windows build kit
+
+The [Windows handoff](WINDOWS.md) covers the 1.0.1 source, tools, and packaging steps. Extract the [private build kit](dist/LUCID-Bay-City-1.0.1-Windows-BuildKit.zip) on a Windows build PC and run `BuildWindows.cmd`. The resulting player ZIP needs a Windows play check before sharing. The Linux archive below remains the verified release.
+
 ## Play Bay City 1.0 for Linux
 
 Choose **LUCID — Bay City** in the application menu, or run `./dist/BayCity/Release/BayCity.sh` here. To give someone a copy, send [the Linux x86-64 archive](dist/LUCID-Bay-City-1.0.0-Linux-x86_64.tar.gz). Extract it into its own folder and run `./BayCity.sh`. The game works offline with a Vulkan SM6 graphics driver, a keyboard and a mouse. Read [PLAY.txt](release/PLAY.txt) for troubleshooting and [TERMS.txt](release/TERMS.txt) for usage terms.

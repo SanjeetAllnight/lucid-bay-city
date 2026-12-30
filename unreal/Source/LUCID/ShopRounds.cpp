@@ -189,6 +189,25 @@ bool ASurveyWalker::ShopOpen(int Id) const
     return Local::Doors[Id].Open(Life?Life->Clock.Hour:17.5);
 }
 
+bool ASurveyWalker::CanWaitForShop(int Id) const
+{
+    return Life && FreeRoam && Driven<0 && !bDroneMode && Local::Valid(Id) &&
+        Shops.Ready[Id] && Shops.Ready[Local::Other(Id)] && Shops.Book.Parcel<0 &&
+        !ShopOpen(Id) && (Shops.Directory || (Shops.Chat==Id && Shops.Reply.IsEmpty()));
+}
+
+void ASurveyWalker::WaitForShop(int Id)
+{
+    if(!CanWaitForShop(Id)) return;
+    // Match the city's hour controls. Leave the caller's clock rate, pause
+    // preference, flood recording and active street traffic undisturbed.
+    Life->Clock.Hour=Local::Doors[Id].Opens;
+    UpdateHours();
+    if(Shops.Chat==Id) TalkShop(Id);
+    else PlayCue(EMissionCue::SwitchClick);
+    SaveProgress(0.f,true);
+}
+
 void ASurveyWalker::TalkShop(int Id)
 {
     StatusHintTimer=0;

@@ -157,6 +157,8 @@ private:
     int ShopNear() const;
     bool MeetShop(int Id);
     bool ShopOpen(int Id) const;
+    bool CanWaitForShop(int Id) const;
+    void WaitForShop(int Id);
     void UpdateHours();
     void TalkShop(int Id);
     void ShopConfirm();
@@ -340,7 +342,7 @@ private:
 
 enum class EMenuPick : uint8 { None, Close, Number, District, Service, Accept, Clear, Model, Paint, Replay,
     PhotoWalk, OtherStop, VisitStop, Directory, Counter, Gallery, Football, Main, Activity, Setting,
-    Previous, Next, Topic, Answer, Passport, Defaults, Export };
+    Previous, Next, Topic, Answer, Passport, Defaults, Export, WaitShop };
 struct FMenuTarget
 {
     FBox2D Bounds{ForceInit};

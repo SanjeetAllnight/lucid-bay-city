@@ -16,9 +16,9 @@ tar --sort=name --owner=0 --group=0 --numeric-owner \
     --exclude='.godot' --exclude='.pytest_cache' --exclude='*.egg-info' \
     --exclude='unreal/Content/Developers' --exclude='*.blend1' \
     -cf "$temp" \
-    unreal/{LUCID.uproject,Config,Content,Source,Tools,README.md} \
+    unreal/{LUCID.uproject,Build/Windows/Application.ico,Config,Content,Source,Tools,README.md} \
     release scripts artwork docs src tests game \
-    .gitignore *.md *.sh LICENSE index.html pyproject.toml requirements.txt
+    BuildWindows.cmd .gitignore *.md *.sh LICENSE index.html pyproject.toml requirements.txt
 tar -tf "$temp" >/dev/null
 mv "$temp" "$snapshot"
 sha256sum "$snapshot" >"$snapshot.sha256"

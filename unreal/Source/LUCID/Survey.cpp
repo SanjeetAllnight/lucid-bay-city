@@ -2229,6 +2229,7 @@ void ASurveyWalker::Tick(float Dt)
             case EMenuPick::Football: ClickKey=EKeys::W; break;
             case EMenuPick::VisitStop: ClickKey=EKeys::SpaceBar; break;
             case EMenuPick::Directory: ClickKey=EKeys::D; break;
+            case EMenuPick::WaitShop: ClickKey=EKeys::W; break;
             case EMenuPick::Counter: if(Shops.Book.Parcel<0) Shops.Selected=Pick.Index; break;
             case EMenuPick::Number:
             {
@@ -2253,6 +2254,7 @@ void ASurveyWalker::Tick(float Dt)
     if(Shops.Chat>=0)
     {
         if(Press(EKeys::Escape) || Press(EKeys::BackSpace)) { Shops.Chat=-1; MouseWarmup=2; }
+        else if(Press(EKeys::W)) WaitForShop(Shops.Chat);
         else if(Press(EKeys::E) || Press(EKeys::Enter)) ShopConfirm();
         return;
     }
@@ -2261,6 +2263,7 @@ void ASurveyWalker::Tick(float Dt)
         auto& I=Shops.Selected;
         if(Press(EKeys::Escape) || Press(EKeys::D)) Shops.Directory=false;
         else if(Press(EKeys::M)) Shops.Directory=CityMap=false;
+        else if(Press(EKeys::W)) WaitForShop(I);
         else if(Shops.Book.Parcel<0 && (Press(EKeys::Down) || Press(EKeys::MouseScrollDown))) I=(I+2)%Local::Count;
         else if(Shops.Book.Parcel<0 && (Press(EKeys::Up) || Press(EKeys::MouseScrollUp))) I=(I+Local::Count-2)%Local::Count;
         else if(Shops.Book.Parcel<0 && (Press(EKeys::Left) || Press(EKeys::Right))) I=Local::Other(I);
@@ -2400,6 +2403,11 @@ void ASurveyWalker::Tick(float Dt)
                 {
                     Shops.Directory=true;
                     if(Shops.Target()>=0) Shops.Selected=Shops.Target();
+                    else if(Life && !ShopOpen(Shops.Selected))
+                    {
+                        const int Suggested=Shops.Book.Pickup(Life->Clock.Hour,Shops.Ready);
+                        if(Suggested>=0) Shops.Selected=Suggested;
+                    }
                     return;
                 }
                 if(Press(EKeys::Left) || Press(EKeys::Right))

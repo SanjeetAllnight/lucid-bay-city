@@ -1,4 +1,4 @@
-L U C I D    /    B A Y   C I T Y                               1.0.0
+L U C I D    /    B A Y   C I T Y                               1.0.1
 ──────────────────────────────────────────────────────────────────────
 A single-player city to explore at your own pace. Five districts,
 seven activities and a night at the Print Gallery.
@@ -49,6 +49,7 @@ CITY PASS
 
   CHROMA            Photograph all four signs. G shows your prints.
   Local deliveries  Deliver a parcel to the other shop or night drop.
+                    At a closed pickup counter, W waits for opening.
   Bus & taxi        Complete one trip. Space speeds up the ride.
   Willow Five       Score once in five kicks. Release Space on green.
   Street circuits   Follow the gold gates to finish a timed lap.

@@ -26,7 +26,7 @@ while (($#)); do
         --safe) flags+=(-BayLight -NoSplash -windowed -ResX=1280 -ResY=720 -NoSound) ;;
         -h|--help)
             cat <<'HELP'
-LUCID — Bay City 1.0.0        Linux · x86_64
+LUCID — Bay City 1.0.1        Linux · x86_64
 
   ./BayCity.sh                  Enter the city from the title screen
   ./BayCity.sh --light          Reduce shadows and distant lighting

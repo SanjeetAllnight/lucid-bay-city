@@ -1,0 +1,78 @@
+L U C I D    /    B A Y   C I T Y                               1.0.1
+──────────────────────────────────────────────────────────────────────
+A single-player city to explore at your own pace. Five districts,
+seven activities and a night at the Print Gallery.
+
+FIRST LAUNCH ON WINDOWS
+
+  Extract the entire ZIP. Read TERMS.txt and double-click LUCID.exe.
+  Keep Engine, LUCID and the executable together. Use a local folder,
+  for example your desktop. No Unreal Editor or Epic account is needed.
+  Play with a keyboard and mouse on a 64-bit Windows PC.
+
+  The normal launcher uses DirectX 12. If the graphics driver cannot
+  start it, close the game and double-click Compatibility.cmd for
+  DirectX 11, lighter graphics and a 1280 by 720 window.
+  Start a single copy at a time. First launch may take longer.
+
+YOUR FIRST FEW MINUTES
+
+  Enter the city on Canal Avenue. Walk with WASD, look with the mouse,
+  sprint with Shift and jump with Space. Press E to interact. Try V
+  for a first-person view. Hold Tab for help with what you're doing.
+
+  For a quick first outing, open the City guide, choose CHROMA and
+  visit the next sign. When its frame turns green, click or press Enter.
+  Your photos appear in the gallery. You can also explore freely and
+  come back to the guide from the pause menu.
+
+  Esc     Back out of a screen or pause on the street
+  F10     Pause or resume, including during activities
+  Home    Return to Canal Avenue if you get stuck
+  M       Map. On foot, press 1–5 to visit a district
+  B       Garage. Pick a model and paint, then press Enter
+  WASD    Drive. S brakes, then reverses. E exits at a stop
+  T       Change weather. Comma and period change the hour
+  C       Take out the camera on foot. C puts it away
+  F       Explore by drone. Space climbs and C descends
+
+CITY PASS
+
+  Press P on the title, pause or guide screen to see your stamps.
+  Press Enter there to save a printable copy. On the street, P runs
+  the separate flood replay. Get all seven stamps to unlock Bay Mint
+  paint for your garage. There is no deadline or required order.
+
+  CHROMA            Photograph all four signs. G shows your prints.
+  Local deliveries  Deliver a parcel to the other shop or night drop.
+                    At a closed pickup counter, W waits for opening.
+  Bus & taxi        Complete one trip. Space speeds up the ride.
+  Willow Five       Score once in five kicks. Release Space on green.
+  Street circuits   Follow the gold gates to finish a timed lap.
+  Signal Lost       Follow the markers and send a dispatch decision.
+  Night Edition     Show all four prints. Save the gallery poster
+                    between 18:00 and 22:00 in city time.
+
+  Travel from the guide while on foot. Use the Controls pages for
+  more help. Arrow keys, Enter and Esc work throughout the menus.
+
+RETURNING
+
+  Progress saves automatically to %LOCALAPPDATA%\LUCID\BayCity.
+  Paste that path into the address bar in File Explorer to open it.
+  Continue returns you to a safe spot on foot. Active rides, kicks
+  and timed laps end when you quit. Use the pause menu to exit.
+  Find your photographs, posters and city passes in Pictures\LUCID,
+  including when Pictures has been moved or synced to OneDrive.
+  Back up both folders before switching computers.
+
+IF YOU NEED HELP
+
+  Allow the bundled Microsoft Visual C++ runtime to install if needed.
+  The installer is also in Engine\Extras\Redist\en-us\vc_redist.x64.exe.
+  If the game cannot start, update the GPU driver and try Compatibility.cmd.
+  If game data is missing, extract the entire ZIP into a new folder.
+  Use Settings to change graphics, window size, frame limit, volume
+  or camera motion. Check write permissions if saving fails.
+
+  See Notices\Credits.md and TERMS.txt for credits and usage terms.

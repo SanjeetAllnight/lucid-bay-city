@@ -55,6 +55,26 @@ struct Log
     unsigned Met=0,Done=0,Platforms=0;
     int Target() const {return Valid(Parcel)?Other(Parcel):-1;}
     bool Delivered(int From) const {return Valid(From) && (Done&(1u<<From));}
+    // An address is only useful when its other door is reachable. Prefer
+    // a new job right now, then a repeat, then the earliest opening.
+    int Pickup(double Hour,const bool (&Ready)[Count]) const
+    {
+        if(Valid(Parcel)) return -1;
+        int Best=-1;
+        double Soonest=25.;
+        for(int I=0;I<Count;I++)
+        {
+            if(!Ready[I] || !Ready[Other(I)]) continue;
+            const auto& D=Doors[I];
+            const double Delay=D.Open(Hour)?0.:D.Opens-Hour+(Hour>=D.Closes?24.:0.);
+            if(Delay<Soonest || (Delay==Soonest && Delivered(Best) && !Delivered(I)))
+            {
+                Best=I;
+                Soonest=Delay;
+            }
+        }
+        return Best;
+    }
     bool Known(int Id) const {return Valid(Id) && (Met&(1u<<Id));}
     bool Visit(int Id)
     {
