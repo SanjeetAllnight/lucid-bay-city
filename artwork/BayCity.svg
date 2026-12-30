@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <title>LUCID — Bay City</title>
+ <defs>
+  <linearGradient id="ink" x2="0.2" y2="1"><stop stop-color="#153a45"/><stop offset="1" stop-color="#071620"/></linearGradient>
+  <linearGradient id="sun" x2=".15" y2="1"><stop stop-color="#ffe4a3"/><stop offset="1" stop-color="#ffaf66"/></linearGradient>
+ </defs>
+ <rect x="16" y="16" width="480" height="480" rx="113" fill="url(#ink)"/>
+ <path fill="url(#sun)" d="M217 259a91 91 0 1 1 152 0Z"/>
+ <g stroke="#a0f0db" stroke-width="26" stroke-linecap="round">
+  <path d="M126 263V213M173 263V136"/>
+  <path d="M91 278H421M123 332H389M157 386H355"/>
+ </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="816" height="432" viewBox="0 0 816 432">
+ <title>Bay City at sundown</title>
+ <defs>
+  <linearGradient id="sky" x2=".18" y2="1"><stop stop-color="#123545"/><stop offset=".56" stop-color="#55848d"/><stop offset=".85" stop-color="#e39972"/><stop offset="1" stop-color="#ffc783"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#345967"/><stop offset="1" stop-color="#081e2c"/></linearGradient>
+  <linearGradient id="haze"><stop stop-color="#05151f"/><stop offset=".32" stop-color="#091e29" stop-opacity=".92"/><stop offset=".67" stop-color="#0e2531" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd79c"/><stop offset="1" stop-color="#ffad6b" stop-opacity="0"/></radialGradient>
+  <pattern id="rooms" width="11" height="14" patternUnits="userSpaceOnUse"><path stroke="#fab589" stroke-width="3" d="M2 4h3M7 10h3"/></pattern>
+  <g id="bird"><path d="M-10 -2Q-4 -3 0 2Q2 -3 10 -5Q3 -1 0 4Q-3 0 -10 -2" fill="#193646"/></g>
+  <g id="tower"><path d="M0 0h42v9h5v129H-5V9h5ZM4 -8h24v8H4Z" fill="#113244"/><path d="M2 12v128" stroke="#34515a" stroke-width="4"/><path fill="url(#rooms)" d="M7 14h33v63H7zM7 89h20v30H7z" opacity=".52"/></g>
+  <g id="strut" fill="none" stroke="currentColor"><path stroke-width="8" d="M-8 20L-4 -123M8 20L4 -123"/><path stroke-width="4" d="M-5 -105h10M-7 -45h14M-7 -5H7"/><path stroke-width="14" d="M-18 24H18"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h816v300H0z"/>
+ <circle cx="589" cy="211" r="193" fill="url(#glow)"/>
+ <circle cx="589" cy="211" r="69" fill="#ffe1a0"/>
+ <path fill="#ffdd98" opacity=".4" d="M445 194l124 1 18 2H429ZM558 166l114 2-60 3ZM624 209l139 1-74 4h-43Z"/>
+ <use xlink:href="#bird" x="538" y="105"/><use xlink:href="#bird" x="568" y="90" transform="translate(151 26) scale(.76)"/>
+ <use xlink:href="#bird" x="514" y="92" transform="translate(195 34) scale(.6)"/>
+ <path fill="#536571" d="M0 194H347v35h52v-21h29v18h13v-51h6v-8h13v8h5v64h17v-23h34v23h10v-36h13v-6h8v42h19v16h56v-18h18v-16h42v-25h25v-9h14v17h23v-33h22v-12h50v143H0Z"/>
+ <path fill="#295161" d="M0 238h454v-14h16v-17h24v40h17v-9h8v-6h9v24h16v-9h22v21h95v-16h43v-14h15v-57h37v21h10v-53h26v20h24v136H0Z"/>
+ <path fill="url(#sea)" d="M0 291h816v141H0Z"/>
+ <path fill="#fcb27c" opacity=".77" d="M548 295h102l-66 4 39 2-79 3 20-4ZM577 308h56l-26 4h-23l8 3h-48ZM602 319l-36 4h68l-11-2ZM533 331h84l-34 3h-30ZM568 341l88-2-61 6ZM521 355h83l-57 2ZM555 364h95l-59 3ZM613 377h91l-69 3Z"/>
+ <path fill="none" stroke="#8ac1bf" stroke-linecap="round" stroke-width="2" opacity=".37" d="M399 318h102M476 342h77M641 329h76M491 384h84M677 384h97M639 352h91M714 399h64M432 370h71M582 399h41M564 415h129M623 309h73M431 303h59M713 324h81"/>
+ <use xlink:href="#tower" x="341" y="115"/><use xlink:href="#tower" transform="translate(381 171) scale(.9)"/>
+ <path fill="#153747" d="M401 281V151h17v-17h7v-29h8v-19h3v19h7v29h7v17h13v127Z"/>
+ <path fill="url(#rooms)" opacity=".68" d="M424 160h28v82h-28z"/><path stroke="#ffe79d" stroke-width="3" d="M428 134h14m-23 13h31"/>
+ <g color="#153342" transform="translate(0 269)">
+  <use xlink:href="#strut" x="501" transform="translate(110 5) scale(.78 .72)"/>
+  <use xlink:href="#strut" x="698"/>
+  <path stroke="currentColor" fill="none" stroke-width="2.5" d="M415 -22Q469 -40 501 -77Q617 89 698 -118Q738 -43 816 -35"/>
+  <path stroke="currentColor" opacity=".9" stroke-width="1.3" d="M516 -57V4M532 -39V4M548 -24V4M564 -13V4M580 -6V4M596 -3V4M612 -5V4M628 -12V4M644 -25V4M660 -44V4M676 -70V4M716 -90V0M732 -72V0M748 -59V0M764 -50V0M780 -43V0"/>
+  <path fill="currentColor" d="M374 4l442-13v14L374 12Z"/>
+  <path stroke="#ffc987" stroke-width="2" stroke-dasharray="4 12" d="M515 2l261-9"/>
+ </g>
+ <path fill="#112f3d" d="M0 202h399v-5h15v35h21v-8h9v-5h27v48h20v17h24v8h-66v8H0ZM758 286v-27h-8v-62h25v-20h17v-64h24v197h-92v-13h14v-11Z"/>
+ <path fill="url(#rooms)" d="M752 202h21v61h-21zM798 146h18v72h-18zM437 228h24v32h-24z"/>
+ <path fill="#081d28" d="M0 254h359v-38h32v34h11v-10h25v63h39v7h-58v9H0Z"/>
+ <path fill="none" stroke="#091d28" stroke-width="5" d="M258 349h211v22m-55-22v28m35-26v26m-30-26 27 23m-65-36v35m27-21-26 18"/>
+ <path fill="url(#haze)" d="M0 0h816v432H0z"/>
+ <g transform="translate(63 110)">
+  <path d="M14 18a9.5 9.5 0 1 1 15 0" fill="#ffd490"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.5" stroke="#a4f3dd">
+   <path d="M0 19H35M3 24h29M7 29h21M3 19v-8M8 19V3"/>
+  </g>
+  <text x="52" y="22" fill="#a4f3dd" font-family="DejaVu Sans" font-weight="bold" font-size="15" letter-spacing="4">BAY CITY</text>
+  <g fill="none" stroke="#fffae9" stroke-width="11.8" transform="translate(6 55)">
+   <path d="M0 -5v65h36M57 -5v44a21 21 0 0 0 42 0v-44M167 16C164 -12 124 -11 124 19V37C124 67 164 68 167 39M192 -5v71M224 66V0h16q26 0 26 27v7q0 26-26 26h-16"/>
+  </g>
+  <g transform="translate(0 222)">
+   <circle cx="5" cy="0" r="4" fill="#a4f3dd"/><circle cx="18" cy="0" r="4" fill="#a4f3dd" opacity=".60"/><circle cx="31" cy="0" r="4" fill="#a4f3dd" opacity=".30"/>
+   <text x="54" y="5" fill="#d6e4e8" font-family="DejaVu Sans" font-size="14">Loading the city</text>
+  </g>
+ </g>
+</svg>
