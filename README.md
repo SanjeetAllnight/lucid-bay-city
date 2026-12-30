@@ -2,13 +2,9 @@
 
 [Living City development plan](DevelopmentPlan.md) · [Graphics and gameplay priorities](docs/future-scope/README.md) · [Phase 1 technical review](docs/phase1/README.md)
 
-## Windows build kit
-
-The [Windows handoff](WINDOWS.md) covers the 1.0.1 source, tools, and packaging steps. Extract the [private build kit](dist/LUCID-Bay-City-1.0.1-Windows-BuildKit.zip) on a Windows build PC and run `BuildWindows.cmd`. The resulting player ZIP needs a Windows play check before sharing. The Linux archive below remains the verified release.
-
 ## Play Bay City 1.0 for Linux
 
-Choose **LUCID — Bay City** in the application menu, or run `./dist/BayCity/Release/BayCity.sh` here. To give someone a copy, send [the Linux x86-64 archive](dist/LUCID-Bay-City-1.0.0-Linux-x86_64.tar.gz). Extract it into its own folder and run `./BayCity.sh`. The game works offline with a Vulkan SM6 graphics driver, a keyboard and a mouse. Read [PLAY.txt](release/PLAY.txt) for troubleshooting and [TERMS.txt](release/TERMS.txt) for usage terms.
+Choose **LUCID — Bay City** in the application menu, or run `./dist/BayCity/Release/BayCity.sh` here. To give someone a copy, send [the Linux x86-64 archive](https://github.com/SanjeetAllnight/lucid-bay-city/releases/download/v1.0.0/LUCID-Bay-City-1.0.0-Linux-x86_64.zip). Extract it into its own folder and run `bash BayCity.sh`. The game works offline with a Vulkan SM6 graphics driver, a keyboard and a mouse. Read [PLAY.txt](release/PLAY.txt) for troubleshooting and [TERMS.txt](release/TERMS.txt) for usage terms.
 
 **Enter the city** starts on Canal Avenue. After your first outing, **Continue** returns to a safe spot on foot. **Esc** backs out of the active screen or pauses on the street. **F10** pauses during an activity. Settings include graphics, display size, frame limit, vertical sync, volume, sensitivity, inverted look and reduced camera motion. Use **Home** if you get stuck.
 
@@ -17,6 +13,16 @@ Choose **LUCID — Bay City** in the application menu, or run `./dist/BayCity/Re
 Choose an activity from the title or pause screen while on foot. Each earns one stamp. Take all [four photos](#chroma-photo-walk), deliver a [parcel](#rides-and-local-deliveries), complete a bus or taxi trip, score in [Willow Five](#willow-five), finish a [district circuit](#free-roam-and-driving), send your decision in [Signal Lost](#optional-mission) and save your Night Edition poster. Getting all seven unlocks **Bay Mint** paint in the garage. You can do these in any order except that the exhibition requires the four photos.
 
 Press **P** on the title, pause or guide screen for the pass. **Enter** saves a PNG to `~/Pictures/LUCID/`. Progress and preferences live in `~/.local/share/LUCID/`. The game remembers your last safe position, time and weather, view, garage choice, deliveries, stops, mission progress, best scores and stamps. Active rides, drives, kicks and timed runs end on quit. To move to another PC, copy both folders.
+
+## Windows build kit
+
+The [Windows handoff](WINDOWS.md) covers the 1.0.1 source, tools, and packaging steps. Extract the [private build kit](https://github.com/SanjeetAllnight/lucid-bay-city/releases/download/v1.0.1/LUCID-Bay-City-1.0.1-Windows-BuildKit.zip) on a Windows build PC and run `BuildWindows.cmd`. The resulting player ZIP needs a Windows play check before sharing. The Linux archive below remains the verified release.
+
+## Restore the project
+
+Clone this repository or download the [1.0.1 source ZIP](https://github.com/SanjeetAllnight/lucid-bay-city/archive/refs/tags/v1.0.1.zip). The source includes the Unreal maps, original artwork, project scripts and development notes. The [1.0.0 tag](https://github.com/SanjeetAllnight/lucid-bay-city/tree/v1.0.0) matches the Linux game. Both tags come from local snapshots. The import commits record the upload batches.
+
+The [Floodline archive](https://github.com/SanjeetAllnight/lucid-bay-city/releases/download/v1.0.0/LUCID-Floodline-Legacy.zip) includes the older prototypes. Engine installations, generated caches and personal saves are separate. Review [the handover](HANDOVER.md) before rebuilding. Paths under `build/` and `dist/` in old development notes refer to local output folders.
 
 ## East Market · Unreal Engine 5.9
 

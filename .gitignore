@@ -19,3 +19,5 @@ unreal/Binaries/
 unreal/DerivedDataCache/
 unreal/Intermediate/
 unreal/Saved/
+
+unreal/Build/*/FileOpenOrder/*.log
