@@ -1,0 +1,22 @@
+LUCID — Bay City   |   End-user terms   |   Linux 1.0.0
+
+This download is a compiled game. By using it you agree to these terms.
+
+You may install and play Bay City and pass along a complete, unmodified
+copy of this game with these terms and the accompanying notices. Use the
+included Unreal Engine technology only as incorporated in this game, in
+object code, as an inseparable part of the game. No separate use, extraction
+or redistribution of Epic's technology is granted here.
+
+To the fullest extent permitted by applicable law, the game is provided
+as is. The developers, Epic Games, Inc., its affiliates and their licensors
+disclaim all representations, warranties and conditions, whether express,
+implied or statutory, and all liabilities related to the Unreal Engine
+licensed technology, including any implied warranties of merchantability,
+fitness for a particular purpose, title and non-infringement. This does
+not limit rights or remedies that cannot lawfully be excluded.
+
+The MIT license in Notices/LUCID-LICENSE.txt applies to the original LUCID
+project code. Other components retain their respective licenses. These
+terms do not restrict rights independently granted under those licenses.
+See Notices/Credits.md for details and attribution.

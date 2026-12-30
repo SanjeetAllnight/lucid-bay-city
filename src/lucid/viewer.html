@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCID · Road experiment</title>
+<style>
+*{box-sizing:border-box}body{background:#081116;color:#edf7f6;font:15px system-ui;margin:0}
+main{width:min(94%,1060px);margin:3vh auto}header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,small,footer{font:12px monospace;color:#a1bac4}header{padding-bottom:18px;border-bottom:1px solid #29404c}
+b{color:#88efcd;letter-spacing:5px;font-size:18px}h1{font-weight:500;letter-spacing:-.04em;font-size:clamp(23px,3vw,34px);margin:20px 0 8px}
+p{color:#a1bac4;margin:0 0 18px}article{flex:1;min-width:0}h2{font-size:16px;font-weight:500}
+img{display:block;width:100%;border:1px solid #304653}output{display:block;margin:10px 0;color:#a1bac4;font:14px monospace}
+nav{margin:14px 0;background:#11232c;padding:12px}button{background:#89efcd;color:#081116;font-weight:bold;border:none;width:76px;padding:10px;cursor:pointer}
+input{flex:1;min-width:0;accent-color:#89efcd}time{font:16px monospace}
+i{display:inline-block;width:110px;height:9px;background:linear-gradient(90deg,#101f28,#115276,#11a8bd,#89efcd,#ffe186)}
+footer{flex-wrap:wrap} @media(max-width:650px){section{display:block}header{flex-wrap:wrap}nav{position:sticky;bottom:0}}
+</style>
+<main>
+<header><b>LUCID</b><span id="meta"></span></header>
+<h1>How does a raised road change flooding?</h1>
+<p>Both simulations start dry. Only the road embankment changes. Thin lines show ground elevation every 8 cm.</p>
+<section>
+<article><h2>01　Raised road</h2><img alt="Depth with road"><output></output></article>
+<article><h2>02　Road removed</h2><img alt="Depth without road"><output></output></article>
+</section>
+<nav><button>Play</button><input aria-label="Simulation time" type="range" min="0"><time></time></nav>
+<footer><span>Depth · 0 <i></i> <span id="max"></span> mm · √ scale</span><span>Synthetic terrain · Closed boundaries · Research prototype</span></footer>
+</main>
+<script>
+const data=DATA_HERE;
+const slider=document.querySelector('input'), button=document.querySelector('button');
+const end=data.times.length-1;
+slider.max=end;
+document.querySelector('#meta').textContent=data.width+' × '+data.height+' m   /   '+data.rain.toFixed(1)+' mm/h rainfall';
+document.querySelector('#max').textContent=data.limit.toFixed(1);
+function show(n){
+ slider.value=n;
+ document.querySelector('time').textContent=+data.times[n].toFixed(2)+' s';
+ document.querySelectorAll('article').forEach((panel,k)=>{
+  const [png,peak,area]=data.frames[k][n];
+  panel.querySelector('img').src='data:image/png;base64,'+png;
+  panel.querySelector('img').style.aspectRatio=data.width/data.height;
+  panel.querySelector('output').textContent=peak+' mm max · '+area.toLocaleString()+' m² at ≥ 30 mm';
+ });
+}
+let timer;
+function stop(){clearInterval(timer);timer=null;button.textContent='Play'}
+slider.oninput=()=>{stop();show(+slider.value)};
+button.onclick=()=>{
+ if(timer)return stop();
+ if(+slider.value===end)show(0);
+ button.textContent='Pause';
+ timer=setInterval(()=>{show(+slider.value+1);if(+slider.value===end)stop()},320);
+};
+button.disabled=!end;
+show(end);
+</script></html>

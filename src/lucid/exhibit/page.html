@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f3">
+<title>LUCID — The Other Side</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d84721' d='M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<div id="exhibit">
+<header>
+  <div class="identity">
+    <svg class="brand" viewBox="0 0 40 36" aria-hidden="true">
+      <path d="M20 1 39 10 20 19 1 10Z M1 18l5-2.4 14 6.7 14-6.7 5 2.4-19 9z M1 26l5-2.4 14 6.7 14-6.7 5 2.4-19 9z"/>
+    </svg>
+    <strong>LUCID</strong><span>The Other Side</span>
+  </div>
+  <nav aria-label="Exhibit">
+    <button id="about" aria-label="About this model" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.6" stroke-width="2.1"/></svg>
+      <span>About this model</span>
+    </button>
+    <button id="expand" aria-label="Enter fullscreen" title="Enter fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+  </nav>
+</header>
+<main>
+  <div class="heading">
+    <h1>What if the road had never been built?</h1>
+    <div class="weather">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 14a4.4 4.4 0 0 1 .2-8.8 6.1 6.1 0 0 1 11.4 1.5A3.7 3.7 0 1 1 18.5 14M9 12l-2 4m7-4-2 4m-2 2-1 2m7-4-2 4"/></svg>
+      60 mm/h rainfall</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>
+      15 min</span>
+    </div>
+  </div>
+  <div class="stage">
+    <section class="scene" aria-label="Terrain model">
+      <div id="diorama">
+        <canvas aria-label="Oblique model of the landscape with simulated water depths" tabindex="0" role="group" aria-describedby="inspectTip"></canvas>
+        <svg class="leaders" viewBox="0 0 1024 640" aria-hidden="true">
+          <path/><path/>
+        </svg>
+        <div class="point"></div><div class="point"></div>
+        <div class="pin downhill">Downhill <strong><span>4</span> mm</strong></div>
+        <div class="pin uphill">Uphill <strong><span>72</span> mm</strong></div>
+        <span class="sr" id="inspectTip">Press Enter to inspect the centre. Use arrows to move one cell or Shift and arrows to move five. Press Escape to dismiss.</span>
+        <div id="reading" role="status" hidden></div>
+      </div>
+      <div class="compass" aria-hidden="true">
+        <svg viewBox="0 0 46 64"><text x="23" y="11" text-anchor="middle">N</text><path d="M23 17 12 50l11-7 11 7Z"/><path d="M23 17v26l-11 7Z" fill="currentColor"/></svg>
+      </div>
+      <div class="scale" aria-hidden="true"><i></i>100 m</div>
+    </section>
+    <aside aria-label="Storm comparison">
+      <div class="scenario">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3 3 21m13.5-18L21 21M12 3v3m0 4v4m0 4v3"/><path class="slash" d="m3 3 18 18"/></svg>
+          <span id="scenario">Raised road</span>
+        </h2>
+        <button id="switch" disabled>
+          <span>Remove road</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
+        </button>
+      </div>
+      <section class="stats" aria-label="Area comparison">
+        <div>Area ≥ 30 mm deep</div>
+        <div class="measure"><strong id="area">44,875</strong> m²</div>
+        <p id="difference"></p>
+      </section>
+      <section class="legend" aria-label="Depth colour scale">
+        <div>Water depth <span>(mm)</span></div>
+        <div id="bar"></div>
+        <div class="labels"><span>0</span><span>15</span><span>30</span><span>75</span><span>170</span></div>
+      </section>
+    </aside>
+  </div>
+  <section class="playback" aria-label="Storm playback">
+    <button id="play" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 3 21 12 6 21Z"/></svg>
+      <span>Replay</span>
+    </button>
+    <div class="timeline">
+      <div class="rail"></div>
+      <div class="marks" aria-hidden="true"></div>
+      <input type="range" min="0" max="30" step="1" value="30" aria-label="Storm time" disabled>
+    </div>
+    <time id="clock">15:00</time>
+  </section>
+</main>
+<footer>
+  <span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5m-20 5 10 5 10-5"/></svg>
+    Synthetic terrain <i></i> 640 × 640 m
+  </span>
+  <span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg>
+    <span class="volumeTitle">Water volume</span> <strong id="volume">6,144 m³</strong>
+  </span>
+</footer>
+<div role="status" class="sr" id="summary"></div>
+<noscript>Enable JavaScript to view the two recorded storms.</noscript>
+</div>
+<dialog aria-labelledby="aboutTitle">
+  <button id="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  <h2 id="aboutTitle">About this model</h2>
+  <p>Two versions of the same hillside receive 15 minutes of rain at 60 mm per hour. That's 15 mm of rain in total. A raised road with a low crossing is the only difference.</p>
+  <h3>One storm, two histories</h3>
+  <p>Switch the road off to see what would have happened if it had never been built. The dashed line marks its former path. Both versions start dry and keep the same amount of water.</p>
+  <p>Drag the timeline to compare any of the 31 recorded moments. Select a point on the terrain to check its depth in both versions. Use the arrow keys with the model focused to move by one cell. Hold Shift for five cells. Press Escape or tap the same spot again to dismiss the reading.</p>
+  <h3>How to read the landscape</h3>
+  <p>Each cell is 5 m across. The model exaggerates height and road width for visibility. Trees and rocks are decorative. Colour shows water depth, with extra detail in the shallows. The area readout counts cells with at least 30 mm of water. This threshold has no safety meaning.</p>
+  <p>Water can move between cells but can't soak into the ground, reach drains or leave the edges. Pooling along the edges is a result of those limits.</p>
+  <p class="note">This synthetic landscape illustrates a simulation. It cannot predict flooding at a real address.</p>
+</dialog>
+<script type="application/json" id="observations">/*OBSERVATIONS*/</script>
+<script>/*SCRIPT*/</script>
+<!-- @inter-license@
+@plex-license@ -->
+</body>
+</html>
